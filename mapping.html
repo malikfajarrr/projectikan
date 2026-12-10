@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapping Situs — Lieks Aquascape &amp; Ikan Hias</title>
+    <meta name="description" content="Bagan halaman website Lieks Aquascape dan Ikan Hias." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="pill">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.jpg" alt="Logo Lieks" onerror="this.style.display='none'" />
+        <span>Lieks Aquascape</span>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      <nav class="main-nav">
+        <a href="index.html">Beranda</a>
+        <a href="info-ikan.html">Info Ikan</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="alamat.html">Kunjungi Kami</a>
+        <a href="mapping.html" aria-current="page">Mapping</a>
+      </nav>
+    </header>
+    <div class="gauge" aria-hidden="true"><span id="depth">0 m</span><i></i></div>
+    <main>
+      <div class="page mapping-page">
+        <section class="phead">
+          <span class="lab">Peta situs</span>
+          <h1>Susunan halaman website</h1>
+          <p>Klik kotak untuk membuka halaman atau bagian yang ingin dikunjungi.</p>
+        </section>
+        <section class="sitemap" aria-label="Bagan susunan halaman website">
+          <div class="sitemap-scroll">
+            <div class="sitemap-tree">
+              <div class="sitemap-root">LIEKS AQUASCAPE</div>
+              <div class="sitemap-columns">
+                <section class="sitemap-branch" aria-labelledby="map-home">
+                  <h2 id="map-home"><a href="index.html">Beranda</a></h2>
+                  <div class="sitemap-links">
+                    <a href="index.html#beranda-hero">Hero &amp; video</a>
+                    <a href="index.html#tentang-lieks">Tentang Lieks</a>
+                    <a href="index.html#layanan">Layanan utama</a>
+                  </div>
+                </section>
+                <section class="sitemap-branch" aria-labelledby="map-fish">
+                  <h2 id="map-fish"><a href="info-ikan.html">Info Ikan</a></h2>
+                  <div class="sitemap-links">
+                    <a href="info-ikan.html#c-ikan">Ikan Rimba</a>
+                    <a href="info-ikan.html#c-koki">Koki &amp; Koi</a>
+                    <a href="info-ikan.html#c-bersih">Tim Pembersih</a>
+                    <a href="info-ikan.html#c-rawat">Perawatan Dasar</a>
+                    <a href="info-ikan.html#c-masalah">Masalah Umum</a>
+                  </div>
+                </section>
+                <section class="sitemap-branch" aria-labelledby="map-gallery">
+                  <h2 id="map-gallery"><a href="galeri.html">Galeri</a></h2>
+                  <div class="sitemap-links">
+                    <a href="galeri.html#foto-1">Etalase Utama</a>
+                    <a href="galeri.html#foto-2">Tank Iwagumi</a>
+                    <a href="galeri.html#foto-5">Kolam Koi Mini</a>
+                    <a href="galeri.html#foto-7">Nature Aquarium</a>
+                  </div>
+                </section>
+                <section class="sitemap-branch" aria-labelledby="map-visit">
+                  <h2 id="map-visit"><a href="alamat.html">Kunjungi Kami</a></h2>
+                  <div class="sitemap-links">
+                    <a href="alamat.html#lokasi">Lokasi toko</a>
+                    <a href="alamat.html#kontak">Info kontak</a>
+                    <a href="alamat.html#jam-buka">Jam buka</a>
+                  </div>
+                </section>
+                <section class="sitemap-branch" aria-labelledby="map-current">
+                  <h2 id="map-current"><a href="mapping.html">Mapping</a></h2>
+                  <div class="sitemap-links">
+                    <a class="current" href="mapping.html" aria-current="page">Halaman ini</a>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="in">
+        <div class="fb">Lieks Aquascape</div>
+        <p>
+          <a href="https://maps.app.goo.gl/52QcbMDXjdQCQCSV7" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a> ·
+          <a href="https://wa.me/6287872596115" target="_blank" rel="noopener">0878-7259-6115</a> ·
+          <a href="https://www.instagram.com/maliikfjrr" target="_blank" rel="noopener">@maliikfjrr</a>
+        </p>
+        <div class="fl">
+          <a href="index.html">Beranda</a><a href="info-ikan.html">Info Ikan</a><a href="galeri.html">Galeri</a><a href="alamat.html">Kunjungi Kami</a><a href="mapping.html">Mapping</a>
+        </div>
+        <small>© 2026 Lieks Aquascape &amp; Ikan Hias. Hutan kecil di dalam air.</small>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

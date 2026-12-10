@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kunjungi Kami — Lieks Aquascape &amp; Ikan Hias</title>
+    <meta name="description" content="Alamat, jam buka, dan kontak toko." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="pill">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.jpg" alt="Logo Lieks" onerror="this.style.display='none'" />
+        <span>Lieks Aquascape</span>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      <nav class="main-nav">
+        <a href="index.html">Beranda</a>
+        <a href="info-ikan.html">Info Ikan</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="alamat.html" aria-current="page">Kunjungi Kami</a>
+        <a href="mapping.html">Mapping</a>
+      </nav>
+    </header>
+    <div class="gauge" aria-hidden="true"><span id="depth">0 m</span><i></i></div>
+    <main>
+      <div class="page">
+        <section class="phead">
+          <span class="lab">Kunjungi kami</span>
+          <h1>Datang, lihat, pilih sendiri</h1>
+          <p>Tanya apa saja, bawa pulang akuarium impianmu.</p>
+        </section>
+        <section class="mapsec" id="lokasi">
+          <div class="mapbox">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d476.2863104437257!2d106.7733386!3d-6.370703!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69eede62386fb9%3A0xe7808fa0516bfe97!2sWarkop%20Pangkalan%2025!5e1!3m2!1sid!2sid!4v1792338581450!5m2!1sid!2sid" title="Peta lokasi toko" style="display:block;border:0;width:100%;height:100%;min-height:340px" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="infobox reveal" id="kontak">
+            <h3>Alamat</h3>
+            <p>Jl. Limo Raya No. 17, Kota Depok</p>
+            <p><a class="lime" href="https://maps.app.goo.gl/52QcbMDXjdQCQCSV7" target="_blank" rel="noopener">Buka di Google Maps</a></p>
+            <h3>WhatsApp</h3>
+            <p><a class="lime" href="https://wa.me/6287872596115" target="_blank" rel="noopener">0878-7259-6115</a></p>
+            <h3>Instagram</h3>
+            <p><a class="lime" href="https://www.instagram.com/maliikfjrr" target="_blank" rel="noopener">@maliikfjrr</a></p>
+            <h3>Layanan</h3>
+            <p>Ikan hias, perlengkapan, aquascape, perawatan berkala, konsultasi pemula.</p>
+          </div>
+        </section>
+        <section class="hours" id="jam-buka">
+          <div class="in">
+            <h2>Jam buka</h2>
+            <ul>
+              <li><span>Senin – Jumat</span><b>09.00 – 20.00</b></li>
+              <li><span>Sabtu</span><b>09.00 – 21.00</b></li>
+              <li><span>Minggu</span><b>10.00 – 18.00</b></li>
+            </ul>
+          </div>
+        </section>
+        <section class="abyss">
+          <div class="in center">
+            <h2>Sampai ketemu di depan akuarium.</h2>
+            <div class="acts">
+              <a href="https://wa.me/6287872596115" target="_blank" rel="noopener" class="btn btn-lime">Chat via WhatsApp</a>
+              <a href="info-ikan.html" class="btn btn-light">Baca Info Ikan Dulu</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="in">
+        <div class="fb">Lieks Aquascape</div>
+        <p>
+          <a href="https://maps.app.goo.gl/52QcbMDXjdQCQCSV7" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a> ·
+          <a href="https://wa.me/6287872596115" target="_blank" rel="noopener">0878-7259-6115</a> ·
+          <a href="https://www.instagram.com/maliikfjrr" target="_blank" rel="noopener">@maliikfjrr</a>
+        </p>
+        <div class="fl">
+          <a href="index.html">Beranda</a><a href="info-ikan.html">Info Ikan</a><a href="galeri.html">Galeri</a><a href="alamat.html">Kunjungi Kami</a><a href="mapping.html">Mapping</a>
+        </div>
+        <small>© 2026 Lieks Aquascape &amp; Ikan Hias. Hutan kecil di dalam air.</small>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

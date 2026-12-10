@@ -1,0 +1,1054 @@
+/* Lieks — hutan bawah air */
+/* Variabel warna dan radius yang dipakai bersama oleh seluruh halaman. */
+:root {
+  --forest: #14382b;
+  --moss: #4f7a35;
+  --fern: #8fb55a;
+  --tannin: #c78a2c;
+  --mist: #e9f0e3;
+  --leaf: #f7f9f2;
+  --ink: #1d2a22;
+  --r: 28px;
+}
+
+/* Terapkan perhitungan ukuran konsisten dan hapus margin bawaan browser. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Aktifkan gulir halus saat tautan halaman berpindah ke bagian tertentu. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Atur tipografi, warna teks utama, dan warna dasar situs. */
+body {
+  background: var(--leaf);
+  color: var(--ink);
+  font: 400 1rem/1.65 "Hanken Grotesk", system-ui, sans-serif;
+}
+
+/* Samakan jenis huruf dan ketebalan judul di seluruh halaman. */
+h1,
+h2,
+h3 {
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Atur ukuran judul utama secara responsif mengikuti lebar layar. */
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
+/* Atur ukuran judul bagian secara responsif. */
+h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+}
+
+/* Tetapkan ukuran standar untuk judul tingkat tiga. */
+h3 {
+  font-size: 1.25rem;
+}
+
+/* Pastikan gambar tidak melampaui lebar elemen induknya. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Gunakan warna teks sekitarnya untuk tautan sebagai nilai awal. */
+a {
+  color: inherit;
+}
+
+/* Tampilkan indikator yang jelas saat elemen dipilih dengan keyboard. */
+:focus-visible {
+  outline: 3px solid var(--tannin);
+  outline-offset: 3px;
+}
+
+/* Sisakan ruang atas agar konten tidak tertutup navigasi tetap. */
+.page {
+  padding-top: 5.5rem;
+}
+
+/* Pusatkan konten utama dan batasi lebar agar mudah dibaca. */
+.in {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+}
+
+/* Pusatkan teks pada elemen yang membutuhkan tata letak tengah. */
+.center {
+  text-align: center;
+}
+
+/* Tampilkan label kecil sebelum judul bagian. */
+.lab {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--moss);
+  font-weight: 600;
+}
+
+/* navigasi */
+/* Letakkan navigasi berbentuk pil tetap di tengah bagian atas layar. */
+.pill {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  width: min(960px, calc(100% - 24px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(247, 249, 242, 0.88);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.3s;
+}
+
+/* Tambahkan bayangan pada navigasi setelah halaman digulir. */
+.pill.scrolled {
+  box-shadow: 0 6px 24px rgba(20, 56, 43, 0.18);
+}
+
+/* Susun logo dan nama toko sebagai identitas yang dapat diklik. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--forest);
+  font-family: "Young Serif", serif;
+  text-decoration: none;
+}
+
+/* Bentuk gambar logo menjadi ikon bundar berukuran seragam. */
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Susun tautan navigasi utama dalam satu baris. */
+.main-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* Beri jarak klik dan bentuk kapsul pada tiap tautan navigasi. */
+.main-nav a {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Beri latar saat penunjuk berada di atas tautan navigasi. */
+.main-nav a:hover {
+  background: var(--mist);
+}
+
+/* Tandai tautan yang mewakili halaman yang sedang dibuka. */
+.main-nav a[aria-current="page"] {
+  background: var(--forest);
+  color: var(--leaf);
+}
+
+/* Sembunyikan tombol menu pada layar lebar dan atur tampilannya saat aktif. */
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mist);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* gauge kedalaman */
+/* Tampilkan penunjuk kedalaman tetap di sisi kanan layar. */
+.gauge {
+  position: fixed;
+  z-index: 10;
+  top: 50%;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  transform: translateY(-50%);
+  color: var(--forest);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Gambar garis gradien sebagai penanda skala kedalaman. */
+.gauge i {
+  width: 3px;
+  height: 120px;
+  border-radius: 3px;
+  background: linear-gradient(var(--fern), var(--forest));
+}
+
+/* tombol */
+/* Atur tampilan dasar tombol, termasuk ruang klik dan animasi hover. */
+.btn {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+/* Angkat tombol sedikit saat penunjuk berada di atasnya. */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Gunakan latar hijau tua untuk tombol aksi utama. */
+.btn-dark {
+  background: var(--forest);
+  color: var(--leaf);
+}
+
+/* Tampilkan tombol sekunder dengan bingkai tanpa latar. */
+.btn-line {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+/* Beri warna aksen pada tombol hijau-limau. */
+.btn-lime {
+  background: var(--tannin);
+  color: #2a1a04;
+}
+
+/* Gunakan latar terang pada tombol di area gelap. */
+.btn-light {
+  background: var(--leaf);
+  color: var(--forest);
+}
+
+/* Siapkan lingkaran animasi untuk efek ripple pada tombol. */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: rip 0.6s linear;
+}
+
+/* Besarkan ripple hingga menghilang di akhir animasi. */
+@keyframes rip {
+  /* Atur keadaan akhir animasi ripple. */
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Susun tombol aksi dalam baris yang dapat turun saat ruang sempit. */
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Pusatkan tombol aksi pada bagian yang teksnya rata tengah. */
+.center .acts {
+  justify-content: center;
+}
+
+/* hero */
+/* Susun teks dan gambar hero menjadi dua kolom pada layar lebar. */
+.hero {
+  display: grid;
+  max-width: 1080px;
+  align-items: center;
+  gap: 3rem;
+  grid-template-columns: 1.1fr 0.9fr;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* Tampilkan kategori hero sebagai label kecil berbentuk kapsul. */
+.tick {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--mist);
+  color: var(--moss);
+  font-weight: 600;
+}
+
+/* Gunakan warna hijau utama pada judul hero. */
+.hero h1 {
+  color: var(--forest);
+}
+
+/* Atur jarak dan lebar paragraf hero agar mudah dibaca. */
+.hero p {
+  max-width: 46ch;
+  margin-top: 1rem;
+}
+
+/* Bentuk area gambar hero dengan lengkungan dekoratif. */
+.arch {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 0 220px 0 220px;
+  background: var(--moss);
+}
+
+/* Tumpuk slide gambar dan sembunyikan slide yang tidak aktif. */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+/* Tampilkan slide yang sedang dipilih oleh slideshow. */
+.slide.on {
+  opacity: 1;
+}
+
+/* Isi area slide dengan gambar tanpa mengubah proporsinya. */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lapisi area gambar hero untuk menempatkan gelembung animasi. */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Gambar gelembung dekoratif yang bergerak naik pada hero. */
+.bubbles i {
+  position: absolute;
+  bottom: -30px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: rise linear infinite;
+}
+
+/* Gerakkan gelembung dari bawah hingga keluar dari layar. */
+@keyframes rise {
+  /* Tentukan posisi akhir gelembung setelah animasi. */
+  to {
+    transform: translateY(-120vh);
+  }
+}
+
+/* bagian */
+/* Beri latar hijau pucat pada bagian pengenalan layanan. */
+.shallow {
+  background: var(--mist);
+}
+
+/* Pisahkan daftar keunggulan dengan garis bagian atas. */
+.wrows {
+  margin-top: 2rem;
+  border-top: 2px solid var(--forest);
+}
+
+/* Susun tiap keunggulan menjadi kolom judul dan keterangan. */
+.wrow {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr 1.4fr;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(20, 56, 43, 0.25);
+}
+
+/* Gunakan latar hijau lumut dan teks terang pada bagian cerita. */
+.twilight {
+  background: var(--moss);
+  color: var(--leaf);
+}
+
+/* Warnai label bagian cerita agar kontras dengan latarnya. */
+.twilight .lab {
+  color: var(--fern);
+}
+
+/* Susun gambar dan narasi cerita dalam dua kolom. */
+.story {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  grid-template-columns: 0.8fr 1.2fr;
+}
+
+/* Beri jarak vertikal antarparagraf di bagian cerita. */
+.story p {
+  margin: 1rem 0;
+}
+
+/* Bentuk gambar cerita menjadi porthole dengan sudut asimetris. */
+.porthole {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 50% 50% 50% 8%;
+  background: var(--forest);
+}
+
+/* Penuhi area porthole dengan gambar yang dipotong proporsional. */
+.porthole img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Gunakan latar hijau tua dan teks terang untuk ajakan bertindak. */
+.abyss {
+  background: var(--forest);
+  color: var(--leaf);
+}
+
+/* Tambahkan ruang vertikal pada konten ajakan bertindak. */
+.abyss .in {
+  padding: 5rem 1.25rem;
+}
+
+/* judul halaman */
+/* Batasi lebar dan atur jarak pada area judul halaman. */
+.phead {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2.5rem;
+}
+
+/* Warnai judul halaman dan batasi panjang barisnya. */
+.phead h1 {
+  max-width: 16ch;
+  color: var(--forest);
+}
+
+/* Atur jarak dan warna keterangan di bawah judul halaman. */
+.phead p {
+  margin-top: 0.75rem;
+  color: #4a5a50;
+}
+
+/* produk */
+/* Susun navigasi kategori dan isi katalog dalam dua kolom. */
+.catalog {
+  display: grid;
+  max-width: 1080px;
+  align-items: start;
+  gap: 2.5rem;
+  grid-template-columns: 200px 1fr;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+/* Tempelkan daftar kategori saat pengunjung menggulir katalog. */
+.side {
+  position: sticky;
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Bentuk setiap tautan kategori sebagai item navigasi yang nyaman diklik. */
+.side a {
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Beri sorotan pada tautan kategori saat diarahkan. */
+.side a:hover {
+  background: var(--mist);
+}
+
+/* Susun kartu-kartu kategori dengan jarak seragam. */
+.cats {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Tata kartu kategori dengan latar lembut dan jarak gulir anchor. */
+.cat {
+  padding: 1.5rem;
+  border-radius: var(--r) var(--r) var(--r) 6px;
+  background: var(--mist);
+  scroll-margin-top: 6rem;
+}
+
+/* Beri jarak antara kepala kategori dan daftar isinya. */
+.cat header {
+  margin-bottom: 0.75rem;
+}
+
+/* Gunakan warna sekunder pada keterangan kategori. */
+.cat header p {
+  color: #4a5a50;
+}
+
+/* Ratakan label kolom informasi ke sisi kanan kepala kategori. */
+.cols {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+  color: var(--moss);
+  font-weight: 600;
+}
+
+/* Jaga lebar dan perataan nilai suhu serta ukuran ikan. */
+.cols span,
+.pr2 em {
+  min-width: 5.5rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Hilangkan bullet bawaan pada daftar ikan. */
+.cat ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Susun setiap jenis ikan dan detailnya dalam satu baris. */
+.cat li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+}
+
+/* Tampilkan detail ikan di bawah namanya dengan ukuran lebih kecil. */
+.nm small {
+  display: block;
+  color: #5b6b61;
+  font-size: 0.85rem;
+}
+
+/* Isi ruang di antara nama ikan dan nilainya dengan garis titik. */
+.dots {
+  flex: 1;
+  border-bottom: 2px dotted rgba(20, 56, 43, 0.35);
+  transform: translateY(-4px);
+}
+
+/* Beri bobot dan warna konsisten pada nilai informasi ikan. */
+.pr,
+.pr2 {
+  color: var(--forest);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Susun nilai suhu dan ukuran berdampingan di daftar informasi. */
+.pr2 {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Hilangkan gaya miring bawaan pada nilai informasi. */
+.pr2 em {
+  font-style: normal;
+}
+
+/* Tampilkan kartu bantuan dengan warna aksen dan sudut membulat. */
+.mystery {
+  padding: 1.5rem;
+  border-radius: var(--r);
+  background: var(--tannin);
+  color: #2a1a04;
+}
+
+/* Tekankan judul kartu bantuan dengan jenis huruf dekoratif. */
+.mystery b {
+  display: block;
+  font-family: "Young Serif", serif;
+  font-size: 1.3rem;
+}
+
+/* galeri */
+/* Batasi lebar galeri dan beri ruang di sekelilingnya. */
+.gwrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+/* Susun gambar galeri dalam kisi empat kolom dengan baris seragam. */
+.bento {
+  display: grid;
+  gap: 12px;
+  grid-auto-flow: dense;
+  grid-auto-rows: 210px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Jadikan tiap item galeri wadah gambar dengan sudut dekoratif. */
+.g {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r) 6px var(--r) 6px;
+  background: var(--moss);
+}
+
+/* Perlebar gambar galeri tertentu hingga dua kolom. */
+.g.w {
+  grid-column: span 2;
+}
+
+/* Perpanjang gambar galeri tertentu hingga dua baris. */
+.g.t {
+  grid-row: span 2;
+}
+
+/* Penuhi kartu galeri dengan gambar dan transisi pembesaran halus. */
+.g img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+/* Perbesar gambar sedikit saat kartu galeri diarahkan. */
+.g:hover img {
+  transform: scale(1.04);
+}
+
+/* Letakkan keterangan di bawah gambar dengan gradien kontras. */
+.g figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2rem 1rem 0.8rem;
+  background: linear-gradient(transparent, rgba(10, 30, 20, 0.8));
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+/* Pisahkan judul foto dari keterangan gambar. */
+.g figcaption b {
+  display: block;
+}
+
+/* alamat */
+/* Susun peta dan informasi alamat secara berdampingan. */
+.mapsec {
+  display: grid;
+  max-width: 1080px;
+  gap: 1.5rem;
+  grid-template-columns: 1.3fr 1fr;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+/* Atur ukuran minimum dan sudut bingkai peta. */
+.mapbox {
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--moss);
+}
+
+/* Susun ajakan alamat sebagai panel vertikal yang rata kiri. */
+.mapcta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  background: var(--leaf);
+}
+
+/* Tampilkan informasi kontak dalam panel berlatar lembut. */
+.infobox {
+  padding: 1.5rem;
+  border-radius: var(--r);
+  background: var(--mist);
+}
+
+/* Beri jarak dan warna pada judul di dalam panel informasi. */
+.infobox h3 {
+  margin-top: 1rem;
+  color: var(--moss);
+}
+
+/* Hilangkan jarak atas pada judul pertama panel informasi. */
+.infobox h3:first-child {
+  margin-top: 0;
+}
+
+/* Tekankan tautan kontak dan garis bawah berwarna aksen. */
+.lime {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration-color: var(--tannin);
+  text-underline-offset: 4px;
+}
+
+/* Beri latar hijau pucat pada bagian jam buka. */
+.hours {
+  background: var(--mist);
+}
+
+/* Batasi lebar daftar jam dan hilangkan bullet bawaan. */
+.hours ul {
+  max-width: 520px;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Susun nama hari dan jam buka di sisi berlawanan. */
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(20, 56, 43, 0.25);
+}
+
+/* sitemap */
+/* Beri halaman peta situs tema gelap dan tinggi minimum satu layar. */
+.mapping-page {
+  min-height: calc(100vh - 5.5rem);
+  background: #07150f;
+  color: var(--leaf);
+}
+
+/* Pastikan judul peta situs tetap terang pada latar gelap. */
+.mapping-page .phead h1 {
+  color: var(--leaf);
+}
+
+/* Tingkatkan kontras keterangan peta situs pada latar gelap. */
+.mapping-page .phead p {
+  color: #b4c3b9;
+}
+
+/* Sesuaikan warna label halaman peta situs. */
+.mapping-page .lab {
+  color: var(--fern);
+}
+
+/* Pertahankan warna dan hilangkan garis bawah tautan cabang bagan. */
+.sitemap-branch h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Pusatkan bagan situs dan atur ruang di bawahnya. */
+.sitemap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem 5rem;
+}
+
+/* Izinkan bagan digulir horizontal pada layar sempit. */
+.sitemap-scroll {
+  overflow-x: auto;
+  padding: 0 0 1rem;
+}
+
+/* Jaga lebar minimum bagan agar lima cabang tetap terbaca. */
+.sitemap-tree {
+  min-width: 920px;
+  padding-top: 0.25rem;
+}
+
+/* Gambar simpul utama bagan situs sebagai kartu di bagian tengah. */
+.sitemap-root {
+  position: relative;
+  width: min(280px, 100%);
+  margin: 0 auto 2.4rem;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  background: var(--forest);
+  color: var(--leaf);
+  font-family: "Young Serif", serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* Hubungkan simpul utama bagan ke garis cabang di bawahnya. */
+.sitemap-root::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 2.4rem;
+  border-left: 2px solid rgba(143, 181, 90, 0.7);
+  content: "";
+}
+
+/* Susun cabang-cabang halaman dalam lima kolom. */
+.sitemap-columns {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+}
+
+/* Gambar garis mendatar yang menghubungkan setiap cabang. */
+.sitemap-columns::before {
+  position: absolute;
+  top: 0;
+  right: 10%;
+  left: 10%;
+  border-top: 2px solid rgba(143, 181, 90, 0.55);
+  content: "";
+}
+
+/* Susun judul dan tautan dalam tiap cabang secara vertikal. */
+.sitemap-branch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Hubungkan garis utama dengan judul tiap cabang bagan. */
+.sitemap-branch::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 1.5rem;
+  border-left: 2px solid rgba(143, 181, 90, 0.55);
+  content: "";
+}
+
+/* Bentuk judul cabang sebagai kartu yang menonjol di atas garis. */
+.sitemap-branch h2 {
+  position: relative;
+  z-index: 1;
+  min-height: 4.2rem;
+  margin: 1.5rem 0 1rem;
+  padding: 0.9rem 0.65rem;
+  border: 1px solid var(--moss);
+  border-radius: 14px;
+  background: var(--forest);
+  color: var(--leaf);
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Susun tautan bagian halaman secara vertikal dalam cabang. */
+.sitemap-links {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Hubungkan daftar tautan cabang dengan garis vertikal. */
+.sitemap-links::before {
+  position: absolute;
+  top: -1rem;
+  bottom: 2.2rem;
+  left: 50%;
+  border-left: 2px solid rgba(143, 181, 90, 0.4);
+  content: "";
+}
+
+/* Tampilkan tiap bagian situs sebagai kartu tautan pada bagan. */
+.sitemap-links a {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 3.6rem;
+  place-content: center;
+  padding: 0.65rem 0.5rem;
+  border: 1px solid rgba(143, 181, 90, 0.25);
+  border-radius: 12px;
+  background: #102e23;
+  color: var(--leaf);
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+/* Sorot kartu tautan bagan saat diarahkan. */
+.sitemap-links a:hover {
+  transform: translateY(-2px);
+  border-color: var(--fern);
+  background: var(--forest);
+}
+
+/* Bedakan kartu yang menandai halaman Mapping saat ini. */
+.sitemap-links .current {
+  border-style: dashed;
+  border-color: var(--fern);
+  color: var(--fern);
+}
+
+/* Tampilkan keterangan tambahan di dalam kartu bagan. */
+.sitemap-links small {
+  display: block;
+  color: #aab8ad;
+  font-size: 0.8rem;
+}
+
+/* footer */
+/* Atur warna latar dan teks untuk seluruh bagian footer. */
+.foot {
+  background: #0f2b21;
+  color: #cfdcc8;
+}
+
+/* Susun isi footer dalam kolom dengan jarak yang nyaman. */
+.foot .in {
+  display: grid;
+  gap: 0.8rem;
+  padding: 3rem 1.25rem;
+}
+
+/* Tampilkan nama toko di footer dengan jenis huruf dekoratif. */
+.fb {
+  color: var(--leaf);
+  font-family: "Young Serif", serif;
+  font-size: 1.4rem;
+}
+
+/* Susun tautan footer dalam baris yang dapat membungkus. */
+.fl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Gunakan warna aksen untuk seluruh tautan footer. */
+.foot a {
+  color: var(--fern);
+}
+
+/* Redupkan teks hak cipta agar tidak mendominasi footer. */
+.foot small {
+  opacity: 0.7;
+}
+
+/* gerak saat scroll */
+/* Sembunyikan elemen sebelum masuk area pandang dengan transisi halus. */
+.reveal {
+  transform: translateY(14px);
+  opacity: 0;
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+/* Tampilkan elemen sepenuhnya setelah masuk area pandang. */
+.reveal.in-view {
+  transform: none;
+  opacity: 1;
+}
+
+/* Sesuaikan tata letak navigasi dan konten untuk layar maksimal 820px. */
+@media (max-width: 820px) {
+  /* Tampilkan tombol menu navigasi di layar kecil. */
+  .nav-toggle {
+    display: block;
+  }
+
+  /* Atur menu mobile sebagai panel vertikal yang muncul di bawah header. */
+  .main-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    padding: 0.5rem;
+    border-radius: 24px;
+    background: var(--leaf);
+    box-shadow: 0 10px 30px rgba(20, 56, 43, 0.2);
+  }
+
+  /* Tampilkan panel navigasi mobile saat tombol menu dibuka. */
+  .main-nav.open {
+    display: flex;
+  }
+
+  /* Ubah tata letak konten utama menjadi satu kolom di layar kecil. */
+  .hero,
+  .story,
+  .mapsec,
+  .catalog,
+  .wrow {
+    grid-template-columns: 1fr;
+  }
+
+  /* Ubah navigasi kategori menjadi baris yang dapat membungkus. */
+  .side {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  /* Kurangi jarak antarnilai agar muat di layar kecil. */
+  .cols,
+  .pr2 {
+    gap: 0.75rem;
+  }
+
+  /* Kurangi lebar minimum label ukuran pada tampilan mobile. */
+  .cols span,
+  .pr2 em {
+    min-width: 4.8rem;
+  }
+
+  /* Atur galeri menjadi dua kolom di layar kecil. */
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Sembunyikan penunjuk kedalaman agar ruang mobile lebih lega. */
+  .gauge {
+    display: none;
+  }
+}
+
+/* Matikan animasi dan transisi jika pengguna memilih gerak minimal. */
+@media (prefers-reduced-motion: reduce) {
+  /* Hentikan animasi dan transisi dekoratif di seluruh halaman. */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Pastikan elemen yang muncul saat scroll tetap terlihat. */
+  .reveal {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Nonaktifkan gulir halus untuk mengurangi gerakan. */
+  html {
+    scroll-behavior: auto;
+  }
+}
